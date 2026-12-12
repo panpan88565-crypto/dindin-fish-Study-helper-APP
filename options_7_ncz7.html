@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>叮叮鱼设置</title>
+<style>body{font:15px system-ui,sans-serif;max-width:720px;margin:30px auto;padding:0 16px;color:#0f172a}label{display:block;margin:16px 0 6px;font-weight:600}input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #94a3b8;border-radius:6px}button{margin-top:18px;padding:10px 16px;background:#0284c7;color:white;border:0;border-radius:6px}button:disabled{opacity:.6}.warning{padding:12px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px}small{color:#475569;line-height:1.6}#status{display:block;margin-top:10px;line-height:1.5}</style></head>
+<body><h1>🐟 叮叮鱼智能伴学助手设置</h1>
+<p class="warning">此页配置的是个人/本地演示 AI 接口，API 密钥会保存在扩展本地存储中。正式运营建议先登录已部署的账号服务器：学习工具箱会优先调用服务器代理，密钥应配置在 Cloudflare Worker Secret 中，不会从扩展发送。未登录账号服务器时才会使用此处的本地接口；本地模式不执行服务器会员额度校验。</p>
+<label for="url">兼容 OpenAI Chat Completions 的接口地址</label><input id="url" type="url" placeholder="https://服务地址/v1/chat/completions" autocomplete="url">
+<label for="model">模型名称</label><input id="model" placeholder="填写服务商提供的模型名称" autocomplete="off">
+<label for="key">API 密钥</label><input id="key" type="password" autocomplete="off" placeholder="粘贴 API 密钥">
+<button id="save">保存设置</button><span id="status" role="status" aria-live="polite"></span>
+<p><small>本地接口需兼容 OpenAI Chat Completions 格式。服务器代理模式使用 Worker 环境变量 DEEPSEEK_API_KEY（Secret）和可选 DEEPSEEK_MODEL；请勿把服务端密钥写入源码或提交到 ZIP。会员支付订单验证仍未接入。不要在公共设备保存个人密钥。</small></p>
+<script src="options.js"></script></body></html>

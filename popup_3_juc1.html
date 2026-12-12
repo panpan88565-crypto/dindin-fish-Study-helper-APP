@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>叮叮鱼伴学助手</title>
+<style>
+:root{color-scheme:dark}body{font:13px system-ui,sans-serif;width:320px;box-sizing:border-box;padding:14px;background:#1e293b;color:#f8fafc;margin:0}h2{color:#7dd3fc;font-size:17px;margin:0 0 8px}h3{font-size:14px;margin:12px 0 8px;color:#bae6fd}p{color:#cbd5e1;line-height:1.5;margin:6px 0}.card{background:#0f172a;border:1px solid #334155;border-radius:9px;padding:10px;margin:10px 0}label{display:block;margin:8px 0 4px;color:#cbd5e1}input{box-sizing:border-box;width:100%;padding:8px;border-radius:6px;border:1px solid #475569;background:#f8fafc;color:#0f172a}button{padding:9px;border:0;border-radius:6px;background:#0284c7;color:white;cursor:pointer;font-weight:600}button:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:6px}.row button{flex:1;margin-top:8px}.secondary{background:#475569}.hidden{display:none!important}.bar{height:7px;background:#334155;border-radius:9px;overflow:hidden;margin:5px 0 8px}.bar span{display:block;height:100%;width:0;background:#38bdf8}.muted{font-size:11px;color:#94a3b8}#status{min-height:18px;color:#bae6fd;white-space:normal;overflow-wrap:anywhere}
+</style></head>
+<body>
+<h2>🐟 叮叮鱼智能伴学助手</h2>
+<p>在超星学习通页面点击右下角的鱼鱼，可以互动并使用 AI 图片识题。</p>
+<div class="card">
+<h3>统一账号 / 每日额度</h3>
+<label for="apiBase">账号服务 API 地址</label><input id="apiBase" type="url" placeholder="https://你的-worker.workers.dev" autocomplete="url">
+<div id="authForm">
+<label for="email">邮箱</label><input id="email" type="email" autocomplete="username" placeholder="你的注册邮箱">
+<label for="password">密码（至少 10 位）</label><input id="password" type="password" autocomplete="current-password" placeholder="密码">
+<div class="row"><button id="login">登录</button><button id="register" class="secondary">注册</button></div>
+</div>
+<div id="account" class="hidden">
+<p id="identity"></p><p id="level"></p><p id="membership"></p>
+<p>今日有效时长：<strong id="timeText">—</strong></p><div class="bar"><span id="timeBar"></span></div>
+<p>今日题目：<strong id="questionText">—</strong></p><div class="bar"><span id="questionBar"></span></div>
+<div class="row"><button id="refresh" class="secondary">刷新额度</button><button id="logout" class="secondary">退出登录</button></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="muted">等级、会员和额度以服务器为准。额度按 UTC 00:00 重置；VIP 与成长等级额度取较高值、不叠加。</p>
+</div>
+<div class="row"><button id="studyTools">打开学习工具箱</button><button id="settings" class="secondary">打开 AI 设置</button></div><p id="version" class="muted">正在读取版本…</p>
+<script src="popup.js"></script></body></html>

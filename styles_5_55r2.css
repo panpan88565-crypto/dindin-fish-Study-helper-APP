@@ -1,0 +1,81 @@
+#dingdingyu-root{all:initial;display:block;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;color-scheme:normal;line-height:normal}
+#dingdingyu-root button,#dingdingyu-root input{font-family:inherit;line-height:normal}
+#dingdingyu-root .ddy-panel{overscroll-behavior:contain}
+#dingdingyu-root *{box-sizing:border-box}
+#dingdingyu-root .ddy-bubble{position:fixed;right:20px;bottom:91px;z-index:2147483000;max-width:245px;padding:8px 11px;color:#bae6fd;background:#1e293b;border:1px solid #475569;border-radius:10px;font-size:12px;box-shadow:0 4px 12px #0003}
+#dingdingyu-root .ddy-avatar{position:fixed;right:20px;bottom:20px;z-index:2147483001;width:64px;height:64px;border:2px solid white;border-radius:50%;background:linear-gradient(135deg,#0284c7,#38bdf8);color:white;font-size:31px;cursor:pointer;box-shadow:0 6px 20px #0284c766;position:fixed;transition:transform .2s}
+#dingdingyu-root .ddy-status-dot{position:absolute;right:1px;top:1px;width:12px;height:12px;background:#4ade80;border:2px solid white;border-radius:50%}
+#dingdingyu-root .ddy-panel{position:fixed;right:20px;bottom:92px;z-index:2147483002;width:min(350px,calc(100vw - 24px));max-height:min(78vh,720px);overflow:auto;padding:13px;color:#f8fafc;background:#1e293b;border:1px solid #64748b;border-radius:14px;box-shadow:0 12px 40px #0008;font-size:13px}
+#dingdingyu-root .ddy-panel[hidden]{display:none!important}
+#dingdingyu-root header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#7dd3fc}
+#dingdingyu-root button{font:inherit;cursor:pointer;touch-action:manipulation}
+#dingdingyu-root .ddy-close{border:0;background:transparent;color:#cbd5e1;font-size:22px}
+#dingdingyu-root .ddy-mood{display:flex;gap:12px;align-items:center;padding:10px;margin:8px 0;background:#0f172a;border:1px solid #334155;border-radius:10px}
+#dingdingyu-root .ddy-face{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex-shrink:0;border-radius:50%;background:#0369a1;font-size:30px}
+#dingdingyu-root .ddy-mood p{margin:5px 0 0;color:#cbd5e1;font-size:11px}
+#dingdingyu-root .ddy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#dingdingyu-root .ddy-actions button{min-height:42px;padding:8px 5px;border:1px solid #475569;border-radius:8px;background:#334155;color:#f8fafc}
+#dingdingyu-root .ddy-card{padding:10px;margin:9px 0;background:#0f172a;border:1px solid #334155;border-radius:9px}
+#dingdingyu-root .ddy-card p{margin:6px 0}
+#dingdingyu-root .ddy-muted{color:#94a3b8;font-size:11px;line-height:1.5}
+#dingdingyu-root .ddy-primary,#dingdingyu-root .ddy-secondary{width:100%;margin-top:6px;padding:9px;border:0;border-radius:6px;color:white;font-weight:600}
+#dingdingyu-root .ddy-primary{background:linear-gradient(90deg,#0284c7,#38bdf8)}
+#dingdingyu-root .ddy-secondary{background:#334155}
+#dingdingyu-root button:disabled{opacity:.55;cursor:not-allowed}
+#dingdingyu-root input[type=file]{display:block;width:100%;margin:8px 0;color:#cbd5e1;font-size:11px}
+#dingdingyu-root .ddy-result{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;margin-top:8px;padding:8px;border-radius:6px;background:#020617;color:#cbd5e1;font-size:11px;line-height:1.5}
+#dingdingyu-root footer{padding-top:8px;color:#94a3b8;font-size:10px;text-align:center}
+#dingdingyu-root.ddy-dancing .ddy-avatar{animation:ddy-dance .32s ease-in-out 7}
+#dingdingyu-root.ddy-bouncing .ddy-avatar{animation:ddy-bounce .45s ease-in-out 5}
+#dingdingyu-root.ddy-eating .ddy-avatar{animation:ddy-nom .22s ease-in-out 10}
+#dingdingyu-root.ddy-sleeping .ddy-avatar{animation:ddy-sleep 1s ease-in-out 2}
+#dingdingyu-root.ddy-petted .ddy-avatar{animation:ddy-heart .4s ease-in-out 5}
+#dingdingyu-root.ddy-idle-wiggle .ddy-avatar{animation:ddy-idle .25s ease-in-out 4}
+@keyframes ddy-dance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-9px) rotate(-16deg)}75%{transform:translateY(-9px) rotate(16deg)}}
+@keyframes ddy-bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.07)}}
+@keyframes ddy-nom{0%,100%{transform:scale(1)}50%{transform:scale(1.12,.88)}}
+@keyframes ddy-sleep{0%,100%{transform:translateY(0)}50%{transform:translateY(5px) scale(.95)}}
+@keyframes ddy-heart{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+@keyframes ddy-idle{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){#dingdingyu-root .ddy-avatar{animation:none!important;transition:none}}
+@media(max-width:420px){#dingdingyu-root .ddy-panel{right:8px;bottom:88px;width:calc(100vw - 16px)}#dingdingyu-root .ddy-avatar{right:14px;bottom:14px}#dingdingyu-root .ddy-bubble{right:14px;bottom:84px}}
+/* V1.17 互动动画增强：漂浮音符、爱心、饭团与睡眠气泡。 */
+#dingdingyu-root .ddy-fx{position:fixed;right:34px;bottom:78px;z-index:2147483003;pointer-events:none;font-size:20px;line-height:1;filter:drop-shadow(0 2px 2px #0004);animation:ddy-float 1.55s ease-out var(--ddy-delay,0ms) forwards}
+#dingdingyu-root.ddy-dancing .ddy-avatar{box-shadow:0 0 0 5px #f0abfc55,0 6px 22px #0284c777}
+#dingdingyu-root.ddy-bouncing .ddy-avatar{box-shadow:0 0 0 5px #fde68a66,0 6px 22px #0284c777}
+#dingdingyu-root.ddy-eating .ddy-avatar{box-shadow:0 0 0 5px #86efac66,0 6px 22px #0284c777}
+#dingdingyu-root.ddy-sleeping .ddy-avatar{filter:saturate(.65);box-shadow:0 0 0 5px #c4b5fd66,0 6px 22px #0284c777}
+#dingdingyu-root.ddy-petted .ddy-avatar{box-shadow:0 0 0 5px #f9a8d466,0 6px 22px #0284c777}
+@keyframes ddy-float{0%{opacity:0;transform:translate(0,8px) scale(.65)}15%{opacity:1}100%{opacity:0;transform:translate(var(--ddy-dx,0),-92px) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){#dingdingyu-root .ddy-fx{display:none!important}}
+
+/* ===== V1.18.2 Q版猫娘肥鱼 SVG 形象 ===== */
+#dingdingyu-root .ddy-avatar{font-size:0;padding:0;overflow:visible;background:#0f172a}
+#dingdingyu-root .ddy-avatar .ddy-pet-slot{display:block;width:100%;height:100%}
+#dingdingyu-root .ddy-face{overflow:visible;font-size:0;background:transparent}
+#dingdingyu-root .ddy-face .ddy-pet-slot{display:block;width:100%;height:100%}
+#dingdingyu-root .ddy-pet-pose{display:block;width:100%;height:100%}
+#dingdingyu-root .ddy-pet-pose[hidden]{display:none!important}
+#dingdingyu-root .ddy-pet-svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 4px #0003)}
+
+/* 呼吸 / 眨眼 / 摆尾 / 抖耳 */
+#dingdingyu-root .ddy-pet-svg .body{animation:ddy-pet-breathe 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#dingdingyu-root .ddy-pet-svg .eye{animation:ddy-pet-blink 4.8s infinite;transform-box:fill-box;transform-origin:center}
+#dingdingyu-root .ddy-pet-svg .tail{animation:ddy-pet-wag 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
+#dingdingyu-root .ddy-pet-svg .ear-l{animation:ddy-pet-ear-l 5.4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+#dingdingyu-root .ddy-pet-svg .ear-r{animation:ddy-pet-ear-r 5.4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+
+@keyframes ddy-pet-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes ddy-pet-blink{0%,42%,48%,100%{transform:scaleY(1)}45%{transform:scaleY(0.1)}}
+@keyframes ddy-pet-wag{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+@keyframes ddy-pet-ear-l{0%,88%,94%,100%{transform:rotate(0)}90%,92%{transform:rotate(-8deg)}}
+@keyframes ddy-pet-ear-r{0%,88%,94%,100%{transform:rotate(0)}90%,92%{transform:rotate(8deg)}}
+
+/* 摸摸头时腮红加深 */
+#dingdingyu-root.ddy-petted .ddy-pet-svg .cheek{opacity:.95}
+
+/* 减少动态效果时全部静止 */
+@media (prefers-reduced-motion: reduce){
+  #dingdingyu-root .ddy-pet-svg *{animation:none!important}
+}
+
